@@ -1,0 +1,58 @@
+{
+  "name": "dsh-douyin-search",
+  "version": "0.1.1",
+  "description": "DSH 插件：鱼塘 —— 一张抖音搜索页样子的视频搜索台。一个框，四个格子：B 站视频、网页、你刷过的抖音、抖音热榜。",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "douyin",
+    "search",
+    "bilibili"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jzmjiang9/dsh-douyin-search.git"
+  },
+  "homepage": "https://github.com/jzmjiang9/dsh-douyin-search#readme",
+  "bugs": {
+    "url": "https://github.com/jzmjiang9/dsh-douyin-search/issues"
+  },
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "lib",
+    "tools",
+    "README.md"
+  ],
+  "engines": {
+    "dsh": ">=0.1.7-rc.1",
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node tools/cli.mjs",
+    "test": "node test/run.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-settings-plugins"
+      ]
+    }
+  }
+}
